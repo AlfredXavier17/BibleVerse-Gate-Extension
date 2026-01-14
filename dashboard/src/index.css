@@ -1,0 +1,17 @@
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0f0f0f;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+}

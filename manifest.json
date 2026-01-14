@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "BibleVerse Gate: Website Blocker with Scripture Typing Challenge",
+  "description": "Block distracting sites with a mindful Bible verse typing challenge. Stay focused and grounded in faith before you enter.",
+  "version": "1.1.0",
+  "author": "Alfred Xavier",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "contextMenus",
+    "notifications",
+    "webNavigation"
+  ],
+
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content-blocker.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*",
+        "verses.min.json",
+        "dashboard_build/*"
+      ],
+      "matches": ["https://*/*", "http://*/*"]
+    }
+  ],
+
+  "offline_enabled": true
+}
